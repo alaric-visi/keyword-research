@@ -1,0 +1,153 @@
+/* The About box. It sits outside the studio, so it has its own root. */
+
+.kr-about {
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(85vh, 900px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  box-shadow: 0 24px 64px rgba(31, 31, 30, 0.25);
+
+  &::backdrop {
+    background: rgba(31, 31, 30, 0.45);
+  }
+}
+
+.kr-about-inner {
+  padding: clamp(20px, 4vw, 36px);
+  overflow-y: auto;
+  max-height: inherit;
+}
+
+.kr-about-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.kr-about h2 {
+  font: 450 30px/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+
+.kr-about-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.kr-about {
+  h3 {
+    font: 450 20px/1.2 var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    margin: 30px 0 8px;
+  }
+
+  p {
+    margin: 0 0 12px;
+    color: var(--text-secondary);
+  }
+
+  ol {
+    margin: 0;
+    padding-left: 20px;
+    list-style: decimal;
+    color: var(--text-secondary);
+  }
+
+  li {
+    margin: 5px 0;
+  }
+
+  a {
+    color: var(--accent-text);
+    text-underline-offset: 3px;
+  }
+}
+
+.kr-about-close {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  border: 0;
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-primary);
+    background: var(--border-medium);
+  }
+}
+
+.kr-about-table {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.kr-about {
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  th {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 13px;
+    background: var(--bg-surface);
+  }
+
+  details {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 9px 0;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  details p {
+    margin: 8px 0 4px;
+  }
+}
+
+.kr-about-credit {
+  font-size: 13px;
+  margin-top: 20px !important;
+  color: var(--text-secondary) !important;
+}

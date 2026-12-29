@@ -4,21 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Keyword Research: Free Search Volume, Ideas, Trends &amp; Questions — Mike Higgins</title>
-  <meta name="description" content="Free keyword research tool. Get search volume, CPC and competition, collect long-tail ideas from autocomplete, check Wikipedia interest trends and find real questions from Stack Exchange and Hacker News." />
+  <meta name="description" content="Free keyword research tool. Get search volume, CPC and ad competition, collect long-tail ideas from autocomplete, check Wikipedia interest trends and find real questions from Stack Exchange and Hacker News." />
   <meta name="keywords" content="keyword research, free keyword tool, search volume, keyword ideas, long-tail keywords, autocomplete keywords, Bing Webmaster Tools, keyword trends, question keywords" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Keyword Research — Volumes, Ideas, Trends &amp; Questions Studio" />
-  <meta property="og:description" content="Free keyword research studio combining search volume, CPC and competition, Bing Webmaster Tools impressions, autocomplete keyword ideas, Wikipedia interest trends and real questions from Stack Exchange and Hacker News." />
+  <meta property="og:description" content="Free keyword research studio combining search volume, CPC and ad competition, Bing Webmaster Tools impressions, autocomplete keyword ideas, Wikipedia interest trends and real questions from Stack Exchange and Hacker News." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Keyword Research — Volumes, Ideas, Trends &amp; Questions Studio" />
-  <meta name="twitter:description" content="Free keyword research studio combining search volume, CPC and competition, Bing Webmaster Tools impressions, autocomplete keyword ideas, Wikipedia interest trends and real questions from Stack Exchange and Hacker News." />
+  <meta name="twitter:description" content="Free keyword research studio combining search volume, CPC and ad competition, Bing Webmaster Tools impressions, autocomplete keyword ideas, Wikipedia interest trends and real questions from Stack Exchange and Hacker News." />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Structured Data -->
+  <!-- Structured data. Text in double braces is filled in from src/content/about.ts. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,15 +26,8 @@
         "operatingSystem": "Any (web browser)",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
-        "description": "Free keyword research studio combining search volume, CPC and competition from seodata.dev, Bing Webmaster Tools impressions, autocomplete keyword ideas, Wikipedia interest trends and real questions from Stack Exchange and Hacker News.",
-        "featureList": [
-          "Volumes: Monthly search volume, cost per click, ad competition and related keywords for 50+ countries",
-          "Volumes (Bing): Weekly Bing impressions, broad impressions and a four-week trend",
-          "Ideas: Long-tail ideas merged from autocomplete, synonym swaps and related searches",
-          "Trends: Three years of monthly interest with growth, peak month and seasonality",
-          "Questions: Real questions and discussions people post about a topic",
-          "My site: The Bing searches your own site appears for, with clicks, CTR and position"
-        ],
+        "description": "Free keyword research studio combining search volume, CPC and ad competition from seodata.dev, Bing Webmaster Tools impressions, autocomplete keyword ideas, Wikipedia interest trends and real questions from Stack Exchange and Hacker News.",
+        "featureList": {{mode-list}},
         "author": {
           "@type": "Person",
           "name": "Mike Higgins",
@@ -49,602 +37,756 @@
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Which API keys do I need to enter?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The studio supports two API keys in the left-hand configuration panel: a seodata.dev API key (free by email verification inside the studio, unlocking 50 volume lookups a day and 500 a month instead of the 20/day anonymous allowance) and a Bing Webmaster Tools API key (required for Bing weekly impression volumes, Bing related keyword ideas and My Site search query statistics)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is it free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Every data source has a free tier. Without a seodata.dev key you get 20 volume lookups a day; a free key raises that to 50 a day and 500 a month. Ideas, Trends and Questions use no volume lookups at all."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where do my API keys go?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Keys stay in your browser. Your seodata.dev key is sent straight from your browser to seodata.dev. Bing does not allow direct browser requests, so your Bing key passes through a small proxy on this site that forwards it to Bing and never stores or logs it. Keys are kept for the current tab unless you tick 'Remember key on this device'."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why does Bing show smaller numbers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Bing reports impressions on Bing only, which has a much smaller share of searches than Google. Use it for relative comparisons and trends rather than absolute demand."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are Wikipedia pageviews search volume?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. They measure interest in a topic, which makes them good for spotting growth, decline and seasonality. The country you choose picks the Wikipedia language."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How are synonym swaps chosen?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Datamuse suggests synonyms for each word and the tool only keeps a swap when Google autocomplete shows that people actually search for it. Some results still drift in meaning, so review them before you use them."
-            }
-          }
-        ]
+        "mainEntity": {{faq-list}}
       }
     ]
   }
   </script>
 </head>
 <body>
-  <div class="app-container" id="keyword-research-studio" data-view="split">
-    <!-- Top Header -->
+  <div id="keyword-research-studio">
+    <!-- The app's mark: the asterisk that stands for "any word" in a search. It turns while a search runs. -->
+    <svg hidden><symbol id="mark" viewBox="0 0 100 100"><path id="mark-arm" d="M41 0h18v100H41z"/><use href="#mark-arm" transform="rotate(60 50 50)"/><use href="#mark-arm" transform="rotate(120 50 50)"/></symbol></svg>
+    <a class="skip-link" href="#results">Skip to results</a>
+
     <header class="app-header">
-      <div class="header-left">
-        <a href="https://mikehiggins.me.uk/tools" class="back-link" title="Back to Tools" id="back-link">
-          <span aria-hidden="true">&larr;</span>
-          <span class="back-link-text">Back to Tools</span>
-        </a>
-        <div class="title-group">
-          <h1 class="app-title">
-            <svg class="icon text-emerald" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><circle cx="11" cy="11" r="3"/>
-            </svg>
-            Keyword Research
-          </h1>
-          <span class="app-subtitle" id="header-meta">Volumes, Ideas, Trends &amp; Questions Studio</span>
-        </div>
-
-        <div class="header-divider" aria-hidden="true"></div>
-
-        <!-- Quick Metrics -->
-        <div class="header-metrics" id="header-metrics">
-          <span class="header-pill" id="metric-tab">Volumes</span>
-          <span aria-hidden="true">&middot;</span>
-          <span class="header-pill" id="metric-source">seodata.dev</span>
-          <span aria-hidden="true">&middot;</span>
-          <span class="header-pill" id="metric-count">0 keywords</span>
-        </div>
+      <a href="https://mikehiggins.me.uk/tools" class="back-link" id="back-link" aria-label="Back to Tools" title="Back to Tools"><span aria-hidden="true">&larr;</span></a>
+      <h1 class="app-title">Keyword Research<svg class="mark" aria-hidden="true"><use href="#mark" /></svg></h1>
+      <div class="tabs" role="tablist" aria-label="Research tools" id="tabs">
+          <button type="button" role="tab" id="tab-volumes" data-tab="volumes" aria-controls="panel-volumes" aria-selected="true" class="on">Volumes</button>
+          <button type="button" role="tab" id="tab-ideas" data-tab="ideas" aria-controls="panel-ideas" aria-selected="false">Ideas</button>
+          <button type="button" role="tab" id="tab-trends" data-tab="trends" aria-controls="panel-trends" aria-selected="false">Trends</button>
+          <button type="button" role="tab" id="tab-questions" data-tab="questions" aria-controls="panel-questions" aria-selected="false">Questions</button>
+          <button type="button" role="tab" id="tab-mysite" data-tab="mysite" aria-controls="panel-mysite" aria-selected="false">My site</button>
+          <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-controls="panel-plan" aria-selected="false">Plan</button>
       </div>
-
-      <!-- View Switcher -->
-      <div class="header-center">
-        <div role="group" aria-label="View mode" class="segmented-control">
-          <button type="button" class="segment-btn active" data-view="split" id="view-split-btn" aria-pressed="true">Split View</button>
-          <button type="button" class="segment-btn" data-view="input" id="view-input-btn" aria-pressed="false">Input &amp; Keys</button>
-          <button type="button" class="segment-btn" data-view="output" id="view-output-btn" aria-pressed="false">Results</button>
-        </div>
-      </div>
-
-      <!-- Header Right -->
       <div class="header-right">
-        <button type="button" class="btn btn-sm key-pill" id="keyPill" aria-expanded="true" aria-controls="keyPanel" title="Configure required and optional API keys">
+        <button type="button" class="btn project-pill" id="projectPill" aria-haspopup="dialog">
+          <span class="project-label">Project</span>
+          <span class="project-name" id="projectPillText"></span>
+        </button>
+        <button type="button" class="btn" id="keyPill" aria-haspopup="dialog">
           <span class="dot" aria-hidden="true"></span>
-          <span id="keyPillText">API Keys Required / Setup</span>
+          <span>API keys</span>
+          <span class="key-state" id="keyPillText"></span>
         </button>
-        <button type="button" class="btn btn-sm" id="btn-about" aria-label="About Keyword Research" aria-haspopup="dialog" title="About Keyword Research">
-          <svg class="icon-sm text-emerald" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span class="btn-text-wide">About</span>
-        </button>
+        <button type="button" class="btn" id="btn-about" aria-haspopup="dialog" aria-label="About Keyword Research">About</button>
       </div>
     </header>
 
-    <!-- Main Studio Workspace (Split View) -->
-    <main class="workspace" id="workspace">
-      <!-- LEFT PANEL: SEARCH, MODES & EXPLICIT API KEYS -->
-      <section class="panel panel-input" id="panel-input" aria-labelledby="panel-input-title">
-        <div class="panel-header">
-          <div class="panel-title-wrap">
-            <h2 class="panel-title" id="panel-input-title">Query &amp; API Configuration</h2>
-            <span class="panel-meta" id="active-mode-tag">Search Volumes</span>
-          </div>
-          <div class="panel-actions">
-            <select id="samples-select" class="select-input select-compact" aria-label="Load sample keywords">
-              <option value="" disabled selected>Samples</option>
-              <option value="headless cms, static site generator, astro framework">Web Dev Stack</option>
-              <option value="technical seo audit, schema markup, core web vitals">SEO &amp; Analytics</option>
-              <option value="rag pipeline, vector database, token chunking">AI &amp; RAG</option>
-              <option value="sourdough starter, cast iron bread, fermentation">Artisan Baking</option>
-            </select>
-            <button type="button" class="btn btn-xs" id="btn-focus-keys" title="Jump to API Key setup">
-              <svg class="icon-sm text-emerald" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-              API Keys
-            </button>
-          </div>
-        </div>
+    <main>
+      <section class="search" aria-label="Search">
+        <p class="search-about" id="heroSub"></p>
+        <form class="search-form" id="searchForm">
+          <label for="q" class="sr-only">Keywords or topic</label>
+          <input id="q" type="search" autocomplete="off" aria-describedby="searchHint" required />
+          <label for="country" class="sr-only" id="countryLabel">Country</label>
+          <select id="country"></select>
+          <button type="submit" class="btn-primary-action" id="searchBtn">Search</button>
+        </form>
+        <p class="hint" id="searchHint"></p>
 
-        <div class="panel-body">
-          <!-- Explicit API Key Requirement Banner -->
-          <div class="api-explicit-banner" id="apiExplicitBanner">
-            <div class="api-banner-header">
-              <div class="api-banner-title">
-                <svg class="icon-sm text-warn" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-                <span>Explicit API Key Configuration</span>
-              </div>
-              <span class="api-banner-badge" id="apiBannerBadge">Action Needed</span>
-            </div>
-            <p class="api-banner-desc">
-              This studio connects directly to external search intelligence providers and <strong>requires API keys</strong> for full data access:
-            </p>
-            <ul class="api-req-list">
-              <li>
-                <span class="req-dot" id="seodataStatusDot"></span>
-                <div>
-                  <strong>seodata.dev API Key:</strong> Required for full Search Volumes &amp; CPC allowance (50/day &amp; 500/month free; restricted to 20/day without a key).
-                </div>
-              </li>
-              <li>
-                <span class="req-dot" id="bingStatusDot"></span>
-                <div>
-                  <strong>Bing Webmaster Tools API Key:</strong> Strictly required for <em>Bing Impressions</em>, <em>Bing Related Keywords</em>, and <em>My Site</em> query stats.
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Research Tool Mode Tabs -->
-          <div class="form-group">
-            <label class="form-label">Research Mode</label>
-            <nav class="tabs" role="tablist" aria-label="Research tools" id="tabs">
-              <button type="button" role="tab" data-tab="volumes" aria-selected="true" class="on">Volumes</button>
-              <button type="button" role="tab" data-tab="ideas" aria-selected="false">Ideas</button>
-              <button type="button" role="tab" data-tab="trends" aria-selected="false">Trends</button>
-              <button type="button" role="tab" data-tab="questions" aria-selected="false">Questions</button>
-              <button type="button" role="tab" data-tab="mysite" aria-selected="false">My site</button>
-            </nav>
-            <p class="form-hint" id="heroSub">Search volume, cost per click, ad competition and related keywords for 50+ countries.</p>
-          </div>
-
-          <!-- Data Source Selector (Volumes mode) -->
-          <div class="form-group" id="sourceSegWrap">
-            <label class="form-label">Volume Data Source</label>
-            <div class="seg source-seg" role="radiogroup" aria-label="Data source" id="sourceSeg">
-              <button type="button" role="radio" data-source="seodata" aria-checked="true" class="on">seodata.dev (Volume &amp; CPC)</button>
-              <button type="button" role="radio" data-source="bing" aria-checked="false">Bing Webmaster (Requires Key)</button>
-            </div>
-          </div>
-
-          <!-- Search Form -->
-          <form class="search-form" id="searchForm">
-            <div class="controls-grid">
-              <div class="form-group" style="grid-column: 1 / -1;">
-                <label for="q" class="form-label">Target Keywords / Topic</label>
-                <input id="q" type="search" class="text-input" placeholder="e.g. headless cms, static site generator" autocomplete="off" required />
-              </div>
-              <div class="form-group" style="grid-column: 1 / -1;">
-                <label for="country" class="form-label">Target Market / Country</label>
-                <select id="country" class="select-input"></select>
+        <!-- Open on wide screens; folded away on phones so the results come sooner. -->
+        <details class="options" id="options" open>
+          <summary>Options</summary>
+          <div class="options-row">
+            <div data-panel="volumes" class="option option-inline">
+              <span class="form-label" id="sourceLabel">Data source</span>
+              <div class="seg" role="radiogroup" aria-labelledby="sourceLabel" id="sourceSeg">
+                <button type="button" role="radio" data-source="seodata" aria-checked="true" class="on">seodata.dev</button>
+                <button type="button" role="radio" data-source="bing" aria-checked="false">Bing (needs a key)</button>
               </div>
             </div>
-
-            <button type="submit" class="btn-primary-action" id="searchBtn">
-              <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>Search Keywords</span>
-            </button>
-          </form>
-          <p class="form-hint" id="searchHint">Separate up to 10 keywords with commas. Each one uses one lookup.</p>
-
-          <!-- Mode-specific Options: Ideas -->
-          <div class="card options-card" id="ideasOptionsCard" hidden>
-            <fieldset class="options-fieldset">
-              <legend class="form-label">Autocomplete &amp; Idea Sources</legend>
-              <label class="check"><input type="checkbox" name="ideaSource" value="google" checked /> <span>Google autocomplete</span></label>
-              <label class="check"><input type="checkbox" name="ideaSource" value="youtube" /> <span>YouTube autocomplete</span></label>
-              <label class="check"><input type="checkbox" name="ideaSource" value="duckduckgo" checked /> <span>DuckDuckGo autocomplete</span></label>
-              <label class="check"><input type="checkbox" name="ideaSource" value="datamuse" checked /> <span>Synonym swaps <em class="muted">(Datamuse, English)</em></span></label>
-              <label class="check"><input type="checkbox" name="ideaSource" value="bing" checked /> <span>Bing related <em class="muted">(requires Bing API key)</em></span></label>
-            </fieldset>
-            <div class="form-group" style="margin-top: 10px;">
-              <label for="ideaExpand" class="form-label">Expand Autocomplete With</label>
-              <select id="ideaExpand" class="select-input">
-                <option value="basic">Just the keyword</option>
-                <option value="questions" selected>Question words (how, what, why…)</option>
-                <option value="prepositions">Modifiers (for, with, vs…)</option>
-                <option value="alphabet">A to Z (27 requests per engine)</option>
+            <div data-panel="volumes" class="option">
+              <button type="button" class="btn" data-import>Import a list</button>
+            </div>
+            <div id="ideasOptionsCard" data-panel="ideas" class="option-group" hidden>
+              <fieldset class="options-fieldset">
+                <legend class="form-label">Sources</legend>
+                <label class="check"><input type="checkbox" name="ideaSource" value="google" checked /> <span>Google</span></label>
+                <label class="check"><input type="checkbox" name="ideaSource" value="youtube" /> <span>YouTube</span></label>
+                <label class="check"><input type="checkbox" name="ideaSource" value="duckduckgo" checked /> <span>DuckDuckGo</span></label>
+                <label class="check"><input type="checkbox" name="ideaSource" value="datamuse" checked /> <span>Synonym swaps <em class="muted">(English)</em></span></label>
+                <label class="check"><input type="checkbox" name="ideaSource" value="bing" checked /> <span>Bing related <em class="muted">(needs a key)</em></span></label>
+              </fieldset>
+              <div class="option">
+                <label for="ideaExpand" class="form-label">Expand with</label>
+                <select id="ideaExpand" class="select-input">
+                  <option value="basic">Just the keyword</option>
+                  <option value="questions" selected>Question words (how, what, why…)</option>
+                  <option value="prepositions">Modifiers (for, with, vs…)</option>
+                  <option value="alphabet">A to Z (27 requests per engine)</option>
+                </select>
+              </div>
+            </div>
+            <div id="questionsOptionsCard" data-panel="questions" class="option-group" hidden>
+              <div class="option">
+                <label for="seSite" class="form-label">Stack Exchange site</label>
+                <select id="seSite" class="select-input"></select>
+              </div>
+              <label class="check"><input type="checkbox" id="hnAsk" /> <span>Hacker News: only “Ask HN” posts</span></label>
+            </div>
+            <div class="option option-end">
+              <select id="samples-select" class="select-input" aria-label="Example keywords">
+                <option value="" disabled selected>Try an example</option>
+                <option value="headless cms, static site generator, astro framework">Web Dev Stack</option>
+                <option value="technical seo audit, schema markup, core web vitals">SEO &amp; Analytics</option>
+                <option value="rag pipeline, vector database, token chunking">AI &amp; RAG</option>
+                <option value="sourdough starter, cast iron bread, fermentation">Artisan Baking</option>
               </select>
-              <p class="form-hint">Autocomplete is unofficial and can be rate-limited if you run lots of expansions.</p>
+            </div>
+          </div>
+        </details>
+
+        <div class="site-options" id="mysiteOptionsCard" data-panel="mysite" hidden>
+          <div class="option option-inline" id="siteSourceRow" hidden>
+            <span class="form-label" id="siteSourceLabel">Search engine</span>
+            <div class="seg" role="radiogroup" aria-labelledby="siteSourceLabel" id="siteSourceSeg">
+              <button type="button" role="radio" data-site-source="bing" aria-checked="true" class="on">Bing</button>
+              <button type="button" role="radio" data-site-source="google" aria-checked="false">Google</button>
             </div>
           </div>
 
-          <!-- Mode-specific Options: Questions -->
-          <div class="card options-card" id="questionsOptionsCard" hidden>
-            <div class="form-group">
-              <label for="seSite" class="form-label">Stack Exchange Site</label>
-              <select id="seSite" class="select-input"></select>
-            </div>
-            <label class="check" style="margin-top: 8px;">
-              <input type="checkbox" id="hnAsk" />
-              <span>Hacker News: only “Ask HN” posts</span>
-            </label>
-          </div>
-
-          <!-- Mode-specific Options: My Site -->
-          <div class="card options-card" id="mysiteOptionsCard" hidden>
-            <div class="form-group">
-              <label for="siteSelect" class="form-label">Verified Bing Site <span class="badge-req">Requires Bing Key</span></label>
+          <div class="site-form" id="bingSiteForm">
+            <div class="option">
+              <label for="siteSelect" class="form-label">Your Bing site</label>
               <div class="input-row">
                 <select id="siteSelect" class="select-input" disabled><option value="">Load your sites first</option></select>
-                <button type="button" class="btn btn-sm" id="siteLoad">Load my sites</button>
+                <button type="button" class="btn-primary-action" id="siteLoad">Load my sites</button>
               </div>
             </div>
-            <div class="form-group" style="margin-top: 10px;">
-              <label for="sitePage" class="form-label">Page URL <span class="muted">(optional)</span></label>
+            <div class="option">
+              <label for="sitePage" class="form-label">Page address (optional)</label>
               <input id="sitePage" type="url" class="text-input" placeholder="https://example.com/blog/post" />
             </div>
-            <button type="button" class="btn-primary-action" id="siteQueries" style="margin-top: 12px;" disabled>Show Site Searches</button>
+            <button type="button" class="btn" id="siteQueries" disabled>Show site searches</button>
           </div>
 
-          <!-- EXPLICIT API KEYS CONFIGURATION SECTION (Open by default) -->
-          <section class="key-panel" id="keyPanel">
-            <div class="key-panel-header">
-              <h3 class="key-panel-title">
-                <svg class="icon-sm text-emerald" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                Enter Your API Keys
-              </h3>
-              <span class="key-panel-sub">Stored locally in your browser</span>
+          <div class="google-offer" id="googleOffer" hidden>
+            <p>Access is read-only: this site can't change anything in Search Console. It doesn't store your figures, and you can disconnect at any time.</p>
+            <a class="btn-primary-action" id="googleConnect">Connect Google</a>
+          </div>
+
+          <form id="googleForm" hidden>
+            <div class="site-form google-form">
+              <div class="option">
+                <label for="googleSite" class="form-label">Your Google site</label>
+                <select id="googleSite" class="select-input" disabled><option value="">Connect first</option></select>
+              </div>
+              <div class="option">
+                <label for="googleReport" class="form-label">Report</label>
+                <select id="googleReport" class="select-input">
+                  <option value="searches">Searches</option>
+                  <option value="pages">Pages</option>
+                  <option value="competing">Competing pages</option>
+                </select>
+              </div>
+              <div class="option">
+                <label for="googlePeriod" class="form-label">Dates</label>
+                <select id="googlePeriod" class="select-input">
+                  <option value="28">Last 28 days</option>
+                  <option value="90">Last 3 months</option>
+                  <option value="365">Last 12 months</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary-action" id="googleShow" disabled>Show report</button>
+              <div class="option google-page" id="googlePageOption">
+                <label for="googlePage" class="form-label">Page address (optional)</label>
+                <input id="googlePage" type="url" class="text-input" placeholder="https://example.com/blog/post" />
+              </div>
+            </div>
+            <p class="hint">Connected as <span id="googleEmail"></span>. <button type="button" class="link" id="googleDisconnect">Disconnect</button></p>
+          </form>
+        </div>
+      </section>
+
+      <div class="status-row">
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <button type="button" class="btn btn-xs" id="cancelBtn" hidden>Cancel</button>
+      </div>
+      <div class="notice" id="notice" role="alert" hidden>
+        <span id="noticeText"></span>
+        <button type="button" class="btn btn-xs" id="noticeClose">Dismiss</button>
+      </div>
+
+      <div class="results-area" id="results" tabindex="-1">
+        <!-- VOLUMES PANEL -->
+        <div data-panel="volumes" id="panel-volumes" role="tabpanel" aria-labelledby="tab-volumes">
+          <section class="headline" id="headline" aria-label="Chosen keyword" hidden>
+            <div class="chips" id="searchedKeywords" role="group" aria-label="Keywords in your latest search" hidden></div>
+            <div class="headline-main">
+              <h2 id="headlineKeyword"></h2>
+              <dl class="headline-figures" id="headlineFigures"></dl>
+            </div>
+            <figure class="strip" id="volumeStrip"></figure>
+          </section>
+
+          <section id="resultsSection" hidden>
+            <div class="waiting" data-waiting hidden></div>
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="filter" type="search" class="text-input" placeholder="Filter keywords…" aria-label="Filter keywords" />
+                <label class="minvol">
+                  <span>Min vol</span>
+                  <input id="minVolume" type="number" class="text-input" min="0" step="10" placeholder="0" />
+                </label>
+                <div class="seg" role="group" aria-label="Show">
+                  <button type="button" data-view="all" class="on" aria-pressed="true">All</button>
+                  <button type="button" data-view="seed" aria-pressed="false">Yours</button>
+                  <button type="button" data-view="similar" aria-pressed="false">Related</button>
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <span class="muted small" id="rowCount"></span>
+                <button type="button" class="btn btn-xs" id="exportBtn">Export CSV</button>
+                <button type="button" class="btn btn-xs" id="clearBtn">Clear</button>
+              </div>
             </div>
 
-            <div class="key-grid">
-              <!-- Card 1: seodata.dev API Key -->
-              <form class="card key-card" id="keyForm" autocomplete="off">
-                <div class="key-card-head">
-                  <h4>1. seodata.dev API Key</h4>
-                  <span class="key-badge" id="seodataKeyBadge">20/day anon limit</span>
-                </div>
-                <p class="muted small">
-                  Lookups run straight from your browser to seodata.dev using your key. Entering a free key unlocks 50 lookups/day (500/month).
-                </p>
-                <label for="keyInput" class="form-label">seodata.dev API Key</label>
-                <div class="input-row">
-                  <input id="keyInput" type="password" class="text-input mono" placeholder="sd_live_…" spellcheck="false" autocapitalize="off" />
-                  <button type="button" class="btn btn-sm" id="keyToggle" aria-label="Show key">Show</button>
-                </div>
-                <label class="check">
-                  <input type="checkbox" id="keyRemember" />
-                  <span>Remember key on this device</span>
-                </label>
-                <p class="hint" id="keyHint"></p>
-                <div class="actions">
-                  <button type="submit" class="btn btn-sm primary">Save seodata Key</button>
-                  <button type="button" class="btn btn-sm ghost" id="keyClear">Remove</button>
-                </div>
-              </form>
+            <div class="table-wrap"></div>
+          </section>
 
-              <!-- Card 2: Get a free seodata.dev key inline -->
-              <form class="card key-card" id="signupForm" autocomplete="on">
-                <div class="key-card-head">
-                  <h4>Need a free seodata.dev key?</h4>
-                  <span class="key-badge ok">Instant Email Code</span>
-                </div>
-                <p class="muted small">Request a free key by email (50 lookups/day, 500/month) without leaving this page.</p>
-                <div id="signupStep1">
-                  <label for="signupEmail" class="form-label">Email Address</label>
-                  <div class="input-row">
-                    <input id="signupEmail" type="email" class="text-input" placeholder="you@example.com" required />
-                    <button type="submit" class="btn btn-sm">Send code</button>
-                  </div>
-                </div>
-                <div id="signupStep2" hidden>
-                  <label for="signupCode" class="form-label">6-digit code from your email</label>
-                  <div class="input-row">
-                    <input id="signupCode" class="text-input mono" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
-                    <button type="submit" class="btn btn-sm primary">Get key</button>
-                  </div>
-                  <button type="button" class="link" id="signupBack">Use a different email</button>
-                </div>
-                <p class="hint" id="signupMsg" role="status"></p>
-              </form>
+          <section id="bingSection" hidden>
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="bingFilter" type="search" class="text-input" placeholder="Filter keywords…" aria-label="Filter keywords" />
+              </div>
+              <div class="toolbar-right">
+                <span class="muted small" id="bingRowCount"></span>
+                <button type="button" class="btn btn-xs" id="bingExportBtn" title="One row per keyword">Export CSV</button>
+                <button type="button" class="btn btn-xs" id="bingExportWeeksBtn" title="One row per keyword per week">Export weekly CSV</button>
+                <button type="button" class="btn btn-xs" id="bingClearBtn">Clear</button>
+              </div>
+            </div>
 
-              <!-- Card 3: Bing Webmaster Tools API Key -->
-              <form class="card key-card" id="bingKeyForm" autocomplete="off">
-                <div class="key-card-head">
-                  <h4>2. Bing Webmaster API Key</h4>
-                  <span class="key-badge req" id="bingKeyBadge">Required for Bing</span>
-                </div>
-                <p class="muted small">
-                  <strong>Required</strong> for Bing Volumes, Bing Related Ideas, and My Site queries. In <a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a>, open <em>Settings &rarr; API access &rarr; API Key</em>.
-                </p>
-                <label for="bingKeyInput" class="form-label">Bing Webmaster API Key</label>
-                <div class="input-row">
-                  <input id="bingKeyInput" type="password" class="text-input mono" placeholder="Paste your Bing API key…" spellcheck="false" autocapitalize="off" />
-                  <button type="button" class="btn btn-sm" id="bingKeyToggle" aria-label="Show key">Show</button>
-                </div>
-                <label class="check">
-                  <input type="checkbox" id="bingKeyRemember" />
-                  <span>Remember key on this device</span>
-                </label>
-                <p class="hint" id="bingKeyHint"></p>
-                <div class="actions">
-                  <button type="submit" class="btn btn-sm primary">Save Bing Key</button>
-                  <button type="button" class="btn btn-sm ghost" id="bingKeyClear">Remove</button>
-                </div>
-              </form>
+            <div class="table-wrap"></div>
+            <p class="hint">
+              From Bing Webmaster Tools' GetKeywordStats: weekly Bing search impressions. "Broad" counts searches that
+              contain the keyword along with other words.
+            </p>
+          </section>
+
+          <section class="empty" id="empty">
+            <div class="empty-box">
+              <h2>Look up a <em>keyword</em></h2>
+              <p id="emptyText"></p>
             </div>
           </section>
         </div>
 
-        <!-- Left Panel Footer -->
-        <div class="panel-footer">
-          <span>Data: <strong style="color: var(--text-secondary);">seodata.dev, Bing, Wiki, SE, HN</strong></span>
-          <span class="status-badge">
-            <span class="status-badge-dot"></span>
-            <span id="left-footer-status">Ready</span>
-          </span>
-        </div>
-      </section>
-
-      <!-- DRAGGABLE SPLIT DIVIDER -->
-      <div class="split-resizer" id="split-resizer" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="panel-input" aria-label="Resize panels" aria-valuemin="24" aria-valuemax="70" aria-valuenow="42" title="Drag, or use the arrow keys, to resize panels">
-        <div class="split-resizer-line"></div>
-        <div class="split-resizer-handle"></div>
-      </div>
-
-      <!-- RIGHT PANEL: RESULTS & VISUALISATIONS -->
-      <section class="panel panel-output" id="panel-output" aria-labelledby="panel-output-title">
-        <div class="panel-header">
-          <div class="panel-title-wrap">
-            <h2 class="panel-title" id="panel-output-title">Research Output</h2>
-            <div class="status" id="status" role="status" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <div class="output-body">
-          <!-- VOLUMES PANEL -->
-          <div data-panel="volumes">
-            <section id="resultsSection" hidden>
-              <div class="summary" id="summary"></div>
-
-              <div class="toolbar">
-                <div class="toolbar-left">
-                  <input id="filter" type="search" class="text-input" placeholder="Filter keywords…" aria-label="Filter keywords" />
-                  <label class="minvol">
-                    <span>Min vol</span>
-                    <input id="minVolume" type="number" class="text-input" min="0" step="10" placeholder="0" />
-                  </label>
-                  <div class="seg" role="group" aria-label="Show">
-                    <button type="button" data-view="all" class="on">All</button>
-                    <button type="button" data-view="seed">Searched</button>
-                    <button type="button" data-view="similar">Related</button>
-                  </div>
-                </div>
-                <div class="toolbar-right">
-                  <span class="muted small mono" id="rowCount"></span>
-                  <button type="button" class="btn btn-xs" id="exportBtn">Export CSV</button>
-                  <button type="button" class="btn btn-xs" id="clearBtn">Clear</button>
-                </div>
+        <!-- IDEAS PANEL -->
+        <div data-panel="ideas" id="panel-ideas" role="tabpanel" aria-labelledby="tab-ideas" hidden>
+          <section id="ideasResults" hidden>
+            <div class="headline" id="ideasHeadline">
+              <div class="headline-main">
+                <h2></h2>
+                <dl class="headline-figures"></dl>
               </div>
-
-              <div class="table-wrap">
-                <table class="results">
-                  <thead>
-                    <tr>
-                      <th data-sort="keyword" class="col-kw">Keyword</th>
-                      <th data-sort="volume" class="num">Volume</th>
-                      <th data-sort="cpc" class="num">CPC</th>
-                      <th data-sort="competition" class="col-comp">Competition</th>
-                      <th data-sort="source" class="col-src">Found from</th>
-                      <th class="col-act"><span class="sr-only">Actions</span></th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody"></tbody>
-                </table>
-              </div>
-            </section>
-
-            <section id="bingSection" hidden>
-              <div class="toolbar">
-                <div class="toolbar-left">
-                  <input id="bingFilter" type="search" class="text-input" placeholder="Filter keywords…" aria-label="Filter keywords" />
-                </div>
-                <div class="toolbar-right">
-                  <span class="muted small mono" id="bingRowCount"></span>
-                  <button type="button" class="btn btn-xs" id="bingExportBtn" title="One row per keyword">Export CSV</button>
-                  <button type="button" class="btn btn-xs" id="bingExportWeeksBtn" title="One row per keyword per week">Export weekly CSV</button>
-                  <button type="button" class="btn btn-xs" id="bingClearBtn">Clear</button>
-                </div>
-              </div>
-
-              <div class="table-wrap">
-                <table class="results">
-                  <thead>
-                    <tr>
-                      <th data-bsort="keyword" class="col-kw">Keyword</th>
-                      <th data-bsort="avg" class="num" title="Average weekly impressions for this exact query">Avg / week</th>
-                      <th data-bsort="broadAvg" class="num" title="Average weekly impressions for searches that contain this query">Broad / week</th>
-                      <th data-bsort="last" class="num">Latest week</th>
-                      <th data-bsort="change" class="num" title="Last 4 weeks compared with the 4 weeks before">4-week change</th>
-                      <th class="col-trend">Trend</th>
-                      <th class="col-act"><span class="sr-only">Actions</span></th>
-                    </tr>
-                  </thead>
-                  <tbody id="bingTbody"></tbody>
-                </table>
-              </div>
-              <p class="hint">
-                From Bing Webmaster Tools' GetKeywordStats: weekly Bing search impressions. "Broad" counts searches that
-                contain the keyword along with other words.
-              </p>
-            </section>
-
-            <section class="empty" id="empty">
-              <div class="empty-box">
-                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <p id="emptyText">Your research list is empty. Configure your API keys in the left panel and search for a keyword to start; related keywords are added automatically.</p>
-              </div>
-            </section>
-          </div>
-
-          <!-- IDEAS PANEL -->
-          <div data-panel="ideas" hidden>
-            <section id="ideasResults" hidden>
-              <div class="toolbar">
-                <div class="toolbar-left">
-                  <input id="ideasFilter" type="search" class="text-input" placeholder="Filter ideas…" aria-label="Filter ideas" />
-                </div>
-                <div class="toolbar-right">
-                  <span class="muted small mono" id="ideasCount"></span>
-                  <button type="button" class="btn btn-xs primary" id="ideasSend" disabled>Get volumes</button>
-                  <button type="button" class="btn btn-xs" id="ideasCopy">Copy</button>
-                  <button type="button" class="btn btn-xs" id="ideasExport">Export CSV</button>
-                </div>
-              </div>
-              <div class="table-wrap">
-                <table class="results">
-                  <thead>
-                    <tr>
-                      <th class="col-check"><input type="checkbox" id="ideasAll" aria-label="Select all visible ideas" /></th>
-                      <th data-isort="keyword" class="col-kw">Idea</th>
-                      <th data-isort="sources">Found in</th>
-                      <th data-isort="bing" class="num" title="Bing impressions over the last 6 months">Bing impr.</th>
-                    </tr>
-                  </thead>
-                  <tbody id="ideasTbody"></tbody>
-                </table>
-              </div>
-              <p class="hint">Tick ideas and press “Get volumes” to look them up on seodata.dev (one lookup each, up to 25 at a time).</p>
-            </section>
-            <section class="empty" id="ideasEmpty">
-              <div class="empty-box">
-                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-                <p>Enter a seed keyword in the left panel to collect long-tail ideas from autocomplete, synonyms and Bing.</p>
-              </div>
-            </section>
-          </div>
-
-          <!-- TRENDS PANEL -->
-          <div data-panel="trends" hidden>
-            <section id="trendsResults" hidden>
-              <div class="chips" id="trendArticles" role="group" aria-label="Matching Wikipedia articles"></div>
-              <article class="card chart-card">
-                <div class="chart-head">
-                  <div>
-                    <h2 id="trendTitle"></h2>
-                    <a id="trendLink" class="small" target="_blank" rel="noopener">View on Wikipedia &rarr;</a>
-                  </div>
-                  <button type="button" class="btn btn-xs" id="trendExport">Export CSV</button>
-                </div>
-                <dl class="stat-grid wide" id="trendStats"></dl>
-                <div class="chart" id="trendChart"></div>
-                <h3 class="sub">Seasonality <span class="muted small">average views by month of the year, quietest to busiest (hover for numbers)</span></h3>
-                <div class="chart season" id="trendSeason"></div>
-              </article>
-              <p class="hint">
-                Monthly Wikipedia views by people (bots excluded) for the last 3 years. It's a stand-in for interest in the
-                topic, not search volume.
-              </p>
-            </section>
-            <section class="empty" id="trendsEmpty">
-              <div class="empty-box">
-                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                <p>Enter a topic in the left panel to see 3 years of interest and seasonality from Wikipedia pageviews.</p>
-              </div>
-            </section>
-          </div>
-
-          <!-- QUESTIONS PANEL -->
-          <div data-panel="questions" hidden>
-            <div class="toolbar" style="justify-content: flex-end;">
-              <button type="button" class="btn btn-xs" id="questionsExport" disabled>Export Questions CSV</button>
             </div>
-            <section class="q-grid" id="questionsResults" hidden>
-              <div>
-                <h2 class="col-title">Stack Exchange <span class="muted small" id="seMeta"></span></h2>
-                <ol class="q-list" id="seList"></ol>
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="ideasFilter" type="search" class="text-input" placeholder="Filter ideas…" aria-label="Filter ideas" />
               </div>
-              <div>
-                <h2 class="col-title">Hacker News <span class="muted small" id="hnMeta"></span></h2>
-                <ol class="q-list" id="hnList"></ol>
+              <div class="toolbar-right">
+                <span class="muted small" id="ideasCount"></span>
+                <button type="button" class="btn btn-xs primary" id="ideasSend" disabled>Get volumes</button>
+                <button type="button" class="btn btn-xs" id="ideasAdd" disabled>Add to project</button>
+                <button type="button" class="btn btn-xs" id="ideasCopy">Copy</button>
+                <button type="button" class="btn btn-xs" id="ideasExport">Export CSV</button>
               </div>
-            </section>
-            <section class="empty" id="questionsEmpty">
-              <div class="empty-box">
-                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                <p>Enter a topic in the left panel to find real questions and discussions people post on Stack Exchange and Hacker News.</p>
-              </div>
-            </section>
-          </div>
+            </div>
+            <div class="table-wrap"></div>
+            <p class="hint">Tick ideas and press “Get volumes” to look them up on seodata.dev (one lookup each, up to 25 at a time), or “Add to project” to save them for later.</p>
+          </section>
+          <section class="empty" id="ideasEmpty">
+            <div class="empty-box">
+              <h2>Find <em>long-tail</em> ideas</h2>
+              <p>Start from one keyword to collect the longer searches people make around it, from autocomplete, synonyms and Bing.</p>
+            </div>
+          </section>
+        </div>
 
-          <!-- MY SITE PANEL -->
-          <div data-panel="mysite" hidden>
-            <section id="siteResults" hidden>
+        <!-- TRENDS PANEL -->
+        <div data-panel="trends" id="panel-trends" role="tabpanel" aria-labelledby="tab-trends" hidden>
+          <div class="chips" id="trendArticles" role="group" aria-label="Matching Wikipedia articles" hidden></div>
+          <section id="trendsResults" hidden>
+            <div class="headline" id="trendHeadline">
+              <div class="headline-main">
+                <h2 id="trendTitle"></h2>
+                <dl class="headline-figures"></dl>
+              </div>
+              <figure class="strip" id="trendStrip"></figure>
+            </div>
+            <div id="trendDetail">
               <div class="toolbar">
-                <div class="toolbar-left">
-                  <input id="siteFilter" type="search" class="text-input" placeholder="Filter searches…" aria-label="Filter searches" />
+                <span class="muted small" id="trendCount"></span>
+                <button type="button" class="btn btn-xs" id="trendExport">Export CSV</button>
+              </div>
+              <section class="season" aria-labelledby="seasonTitle">
+                <div class="season-head">
+                  <h3 id="seasonTitle">Seasonality</h3>
+                  <p id="seasonSummary"></p>
                 </div>
-                <div class="toolbar-right">
-                  <span class="muted small mono" id="siteCount"></span>
-                  <button type="button" class="btn btn-xs primary" id="siteSend" disabled>Get volumes</button>
-                  <button type="button" class="btn btn-xs" id="siteExport">Export CSV</button>
+                <ol class="season-bars" id="trendSeason"></ol>
+              </section>
+              <p class="hint">
+                Counts views by people, with bots left out, for the last 3 years. “Views a month” covers the last 12 months,
+                and “Year on year” compares them with the 12 before.
+              </p>
+            </div>
+          </section>
+          <section id="compareResults" hidden>
+            <div class="headline" id="compareHeadline">
+              <div class="headline-main">
+                <h2></h2>
+                <dl class="headline-figures"></dl>
+              </div>
+            </div>
+            <figure class="compare">
+              <figcaption class="compare-head">
+                <span>Monthly views of each topic's Wikipedia article. A stand-in for interest, not search volume.</span>
+                <div class="seg" role="radiogroup" aria-label="Scale" id="compareScale">
+                  <button type="button" role="radio" data-scale="views">Views</button>
+                  <button type="button" role="radio" data-scale="peak">% of own peak</button>
                 </div>
-              </div>
-              <div class="table-wrap">
-                <table class="results">
-                  <thead>
-                    <tr>
-                      <th class="col-check"><input type="checkbox" id="siteAll" aria-label="Select all visible searches" /></th>
-                      <th data-ssort="query" class="col-kw">Search</th>
-                      <th data-ssort="impressions" class="num">Impressions</th>
-                      <th data-ssort="clicks" class="num">Clicks</th>
-                      <th data-ssort="ctr" class="num">CTR</th>
-                      <th data-ssort="position" class="num" title="Average position when shown">Avg position</th>
-                    </tr>
-                  </thead>
-                  <tbody id="siteTbody"></tbody>
-                </table>
-              </div>
-              <p class="hint" id="siteHint"></p>
-            </section>
-            <section class="empty" id="siteEmpty">
-              <div class="empty-box">
-                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                <p>See the Bing searches your own site shows up for. Enter your <strong>Bing Webmaster Tools API key</strong> in the left panel, then click <strong>Load my sites</strong>.</p>
-              </div>
-            </section>
-          </div>
+              </figcaption>
+              <ul class="legend" id="compareLegend"></ul>
+              <div class="compare-plot" id="comparePlot"></div>
+              <details class="strip-table" id="compareTable">
+                <summary>Show these figures as a table</summary>
+                <div class="strip-table-scroll" tabindex="0" role="region" aria-label="Figures behind the chart"></div>
+              </details>
+            </figure>
+            <div class="toolbar toolbar-end">
+              <button type="button" class="btn btn-xs" id="compareExport">Export CSV</button>
+            </div>
+            <div class="table-wrap"><table class="results" id="compareTopics"></table></div>
+            <p class="hint">If an article isn't about the topic you meant, choose another one from its menu.<span id="compareOverall"></span></p>
+          </section>
+          <section class="empty" id="trendsEmpty">
+            <div class="empty-box">
+              <h2>Follow a <em>topic</em></h2>
+              <p>See three years of interest in a topic, whether it is growing, and which months are busy. Enter up to three to compare them.</p>
+            </div>
+          </section>
         </div>
 
-        <!-- Right Panel Footer -->
-        <div class="panel-footer">
-          <div class="footer-sources">
-            Sources: <a href="https://seodata.dev" target="_blank" rel="noopener">seodata.dev</a>,
-            <a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster</a>,
-            <a href="https://www.datamuse.com/api/" target="_blank" rel="noopener">Datamuse</a>,
-            <a href="https://wikimedia.org/api/rest_v1/" target="_blank" rel="noopener">Wikimedia</a>,
-            <a href="https://stackexchange.com" target="_blank" rel="noopener">Stack Exchange</a> &amp;
-            <a href="https://hn.algolia.com/api" target="_blank" rel="noopener">Hacker News</a>.
-          </div>
-          <div class="footer-privacy">Keys stay in your browser</div>
+        <!-- QUESTIONS PANEL -->
+        <div data-panel="questions" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" hidden>
+          <section id="questionsResults" hidden>
+            <div class="headline" id="questionsHeadline">
+              <div class="headline-main">
+                <h2></h2>
+                <dl class="headline-figures"></dl>
+              </div>
+            </div>
+            <div class="toolbar toolbar-end">
+              <button type="button" class="btn btn-xs primary" id="questionsSend" disabled>Get volumes</button>
+              <button type="button" class="btn btn-xs" id="questionsAdd" disabled>Add to project</button>
+              <button type="button" class="btn btn-xs" id="questionsExport" disabled>Export CSV</button>
+            </div>
+            <section class="asked" aria-labelledby="askedTitle">
+              <div class="q-head"><h3 id="askedTitle">Questions people search for</h3> <span id="askedMeta"></span></div>
+              <div class="asked-groups" id="askedGroups"></div>
+            </section>
+            <div class="q-grid">
+              <section aria-labelledby="seTitle">
+                <div class="q-head"><h3 id="seTitle">Stack Exchange</h3> <span id="seMeta"></span></div>
+                <ol class="q-list" id="seList"></ol>
+              </section>
+              <section aria-labelledby="hnTitle">
+                <div class="q-head"><h3 id="hnTitle">Hacker News</h3> <span id="hnMeta"></span></div>
+                <ol class="q-list" id="hnList"></ol>
+              </section>
+            </div>
+          </section>
+          <section class="empty" id="questionsEmpty">
+            <div class="empty-box">
+              <h2>Hear what people <em>ask</em></h2>
+              <p>Find the questions people type into Google about a topic, and the ones they post on Stack Exchange and Hacker News.</p>
+            </div>
+          </section>
         </div>
-      </section>
+
+        <!-- MY SITE PANEL -->
+        <div data-panel="mysite" id="panel-mysite" role="tabpanel" aria-labelledby="tab-mysite" hidden>
+          <div id="siteOverview" hidden>
+            <div class="headline" id="siteHeadline">
+              <div class="headline-main">
+                <h2></h2>
+                <dl class="headline-figures"></dl>
+              </div>
+              <figure class="strip" id="siteStrip"></figure>
+            </div>
+            <p class="hint" id="siteNote"></p>
+          </div>
+          <section id="siteResults" aria-label="Searches" hidden>
+            <div class="site-views">
+              <div class="chips" id="siteViews" role="group" aria-label="Show searches that are"></div>
+              <p class="hint" id="siteViewAbout"></p>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="siteFilter" type="search" class="text-input" placeholder="Filter searches…" aria-label="Filter searches" />
+                <select id="siteBrandFilter" class="select-input" aria-label="Brand searches">
+                  <option value="">Brand and non-brand</option>
+                  <option value="without">Without the brand</option>
+                  <option value="only">Only the brand</option>
+                </select>
+                <label class="minvol">
+                  <span>Brand words</span>
+                  <input id="siteBrand" type="text" class="text-input" autocomplete="off" title="Separate several with commas. Spaces and hyphens are ignored." />
+                </label>
+              </div>
+              <div class="toolbar-right">
+                <span class="muted small" id="siteCount"></span>
+                <button type="button" class="btn btn-xs primary" id="siteSend" disabled>Get volumes</button>
+                <button type="button" class="btn btn-xs" id="siteAdd" disabled>Add to project</button>
+                <button type="button" class="btn btn-xs" id="siteExport">Export CSV</button>
+              </div>
+            </div>
+            <p class="hint" id="siteShareNote" hidden>Get volumes sends the ticked searches from Google to seodata.dev, a separate service. So does looking them up later, if you add them to a project.</p>
+            <div class="table-wrap"></div>
+            <p class="hint">Position is the average place your site was shown at, weighted by impressions. Lower is better. <span id="siteChangeAbout"></span></p>
+          </section>
+          <section id="sitePages" aria-label="Pages" hidden>
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="sitePagesFilter" type="search" class="text-input" placeholder="Filter pages…" aria-label="Filter pages" />
+              </div>
+              <div class="toolbar-right">
+                <span class="muted small" id="sitePagesCount"></span>
+                <button type="button" class="btn btn-xs" id="sitePagesExport">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap"></div>
+            <p class="hint">Choose a page to see its searches. <span id="sitePagesChange"></span></p>
+          </section>
+          <section id="siteCompeting" aria-label="Competing pages" hidden>
+            <p class="hint" id="competingAbout"></p>
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="competingFilter" type="search" class="text-input" placeholder="Filter searches…" aria-label="Filter searches" />
+                <select id="competingBrandFilter" class="select-input" aria-label="Brand searches">
+                  <option value="">Brand and non-brand</option>
+                  <option value="without" selected>Without the brand</option>
+                  <option value="only">Only the brand</option>
+                </select>
+                <label class="minvol">
+                  <span>Brand words</span>
+                  <input id="competingBrand" type="text" class="text-input" autocomplete="off" title="Separate several with commas. Spaces and hyphens are ignored." />
+                </label>
+              </div>
+              <div class="toolbar-right">
+                <span class="muted small" id="competingCount"></span>
+                <button type="button" class="btn btn-xs" id="competingExport">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap"></div>
+          </section>
+          <p class="center" id="siteMore" hidden><button type="button" class="btn" id="siteMoreButton">Load more</button></p>
+          <section class="empty" id="siteEmpty">
+            <div class="empty-box">
+              <h2>See your own <em>searches</em></h2>
+              <p id="siteEmptyGoogle" hidden>Find out which Google searches show your site, which pages they lead to, and where your own pages compete.</p>
+              <p id="siteEmptyBing">Find out which Bing searches show your site. Add your <strong>Bing Webmaster Tools key</strong> under API keys, then press <strong>Load my sites</strong>.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- PLAN PANEL -->
+        <div data-panel="plan" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+          <section id="planResults" hidden>
+            <div class="headline" id="planHeadline">
+              <div class="headline-main">
+                <h2></h2>
+                <dl class="headline-figures"></dl>
+              </div>
+              <p class="plan-notes" id="planNotes"></p>
+            </div>
+            <div class="waiting" data-waiting hidden></div>
+            <details class="scoring">
+              <summary>How the priority score works</summary>
+              <p>
+                Each part below is worth 0 to 100 points, and the score is their average using your weights. A part with no
+                data is left out, never guessed. Difficulty is DataForSEO's estimate, from the links to the pages that rank now. It isn't a Google figure.
+              </p>
+              <div class="weights" id="weights"></div>
+              <p id="scoreExample"></p>
+              <button type="button" class="btn btn-xs" id="weightsReset">Reset weights</button>
+            </details>
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="planFilter" type="search" class="text-input" placeholder="Filter keywords…" aria-label="Filter keywords" />
+                <select id="planIntent" class="select-input" aria-label="Intent"><option value="">Any intent</option></select>
+                <select id="planTag" class="select-input" aria-label="Tag" hidden></select>
+              </div>
+              <div class="toolbar-right">
+                <span class="muted small" id="planCount"></span>
+                <button type="button" class="btn btn-xs" id="planTrends" title="Year-on-year interest from Wikipedia. Free, no lookups used.">Check trends</button>
+                <button type="button" class="btn btn-xs" id="planDifficulty" title="How hard each keyword is to rank for. Uses your DataForSEO account, which charges for it. You see the cost first.">Check difficulty</button>
+                <button type="button" class="btn btn-xs" data-import>Import a list</button>
+                <button type="button" class="btn btn-xs" id="planExport">Export CSV</button>
+                <button type="button" class="btn btn-xs" id="planReport">Client report</button>
+              </div>
+            </div>
+            <ol class="topics" id="planTopics"></ol>
+            <p class="muted center pad" id="planNone" hidden>No topics match these filters.</p>
+            <button type="button" class="btn" id="planMore" hidden></button>
+            <p class="hint">
+              Keywords join a topic when they share its less common words. <span id="planOnce"></span>
+            </p>
+            <p class="hint" id="planPositions"></p>
+          </section>
+          <section class="empty" id="planEmpty">
+            <div class="empty-box">
+              <h2>Decide what's <em>next</em></h2>
+              <p>Import a list, or add keywords from the other tabs. They are grouped into topics here, with the most promising first.</p>
+              <button type="button" class="btn-primary-action" data-import>Import a list</button>
+            </div>
+          </section>
+        </div>
+      </div>
     </main>
+
+    <footer class="app-footer">
+      <p class="footer-title">Keyword Research</p>
+      <p>
+        Data from <a href="https://seodata.dev" target="_blank" rel="noopener">seodata.dev</a>,
+        <a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a>,
+        <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>,
+        <a href="https://www.datamuse.com/api/" target="_blank" rel="noopener">Datamuse</a>,
+        <a href="https://wikimedia.org/api/rest_v1/" target="_blank" rel="noopener">Wikimedia</a>,
+        <a href="https://dataforseo.com" target="_blank" rel="noopener">DataForSEO</a>,
+        <a href="https://stackexchange.com" target="_blank" rel="noopener">Stack Exchange</a> and
+        <a href="https://hn.algolia.com/api" target="_blank" rel="noopener">Hacker News</a>.
+      </p>
+      <p>Your keys are stored only in this browser.</p>
+      <svg class="mark" aria-hidden="true"><use href="#mark" /></svg>
+    </footer>
+
+    <!-- Projects, importing and briefs, in drawers at the side -->
+    <dialog class="drawer" id="projectPanel" aria-labelledby="projectPanelTitle">
+      <div class="drawer-inner">
+        <header class="drawer-head">
+          <h2 id="projectPanelTitle">Projects</h2>
+          <button type="button" class="btn" id="projectPanelClose">Close</button>
+        </header>
+        <p class="muted">Keep one project for each client or site. Each has its own keywords, notes and scoring, saved in this browser.</p>
+        <ul class="project-list" id="projectList"></ul>
+        <form class="key-card" id="projectForm">
+          <h3>Start a project</h3>
+          <label for="projectNew" class="form-label">Name</label>
+          <div class="input-row">
+            <input id="projectNew" type="text" class="text-input" maxlength="60" autocomplete="off" required />
+            <button type="submit" class="btn primary" id="projectAdd">Start</button>
+          </div>
+        </form>
+        <div class="key-card">
+          <h3>This project</h3>
+          <label for="projectName" class="form-label">Name</label>
+          <input id="projectName" type="text" class="text-input" maxlength="60" autocomplete="off" />
+          <label for="projectNotes" class="form-label">Notes</label>
+          <textarea id="projectNotes" class="text-input" rows="4"></textarea>
+          <div class="actions">
+            <button type="button" class="btn" id="projectDelete">Delete project</button>
+          </div>
+        </div>
+        <div class="key-card">
+          <h3>Back up and restore</h3>
+          <p class="muted small">
+            Projects are kept only in this browser, and clearing its data removes them. A backup file holds the keywords, figures,
+            tags, notes and scoring. It doesn't hold your API keys.
+          </p>
+          <div class="actions">
+            <button type="button" class="btn" id="backupOne">Back up this project</button>
+            <button type="button" class="btn" id="backupAll">Back up all projects</button>
+          </div>
+          <label for="backupFile" class="form-label">Restore from a backup</label>
+          <input id="backupFile" type="file" class="file-input" accept=".json,application/json" aria-describedby="backupAbout" />
+          <p class="hint" id="backupAbout">Restored projects are added beside the ones you have. Nothing is replaced.</p>
+          <p class="hint" id="backupStatus" role="status"></p>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="drawer" id="importPanel" aria-labelledby="importPanelTitle">
+      <div class="drawer-inner">
+        <header class="drawer-head">
+          <h2 id="importPanelTitle">Import a list</h2>
+          <button type="button" class="btn" id="importPanelClose">Close</button>
+        </header>
+        <p class="muted">
+          Paste keywords, one per line or separated by commas, or open a CSV file from another tool. Volume, CPC, tags and
+          notes are used if the file has them. Importing uses no lookups.
+        </p>
+        <form class="key-card" id="importForm">
+          <label for="importText" class="form-label">Keywords</label>
+          <textarea id="importText" autofocus class="text-input mono" rows="10" spellcheck="false"></textarea>
+          <label for="importFile" class="form-label">Or open a file</label>
+          <input id="importFile" type="file" class="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain" />
+          <label for="importCountry" class="form-label">Country</label>
+          <select id="importCountry" class="select-input"></select>
+          <p class="hint" id="importPreview" role="status"></p>
+          <div class="actions">
+            <button type="submit" class="btn-primary-action" id="importAdd" disabled>Add keywords</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="drawer drawer-wide" id="briefPanel" aria-labelledby="briefPanelTitle">
+      <div class="drawer-inner">
+        <header class="drawer-head">
+          <h2 id="briefPanelTitle">Content brief</h2>
+          <button type="button" class="btn" id="briefPanelClose">Close</button>
+        </header>
+        <div class="actions">
+          <button type="button" class="btn primary" id="briefCopy" title="Keeps headings and tables when pasted into Word or Google Docs">Copy</button>
+          <button type="button" class="btn" id="briefDownload">Download Markdown</button>
+        </div>
+        <p class="hint" id="briefStatus" role="status"></p>
+        <article class="brief" id="briefPage"></article>
+      </div>
+    </dialog>
+
+    <dialog class="drawer drawer-wide" id="reportPanel" aria-labelledby="reportPanelTitle">
+      <div class="drawer-inner">
+        <header class="drawer-head">
+          <h2 id="reportPanelTitle">Client report</h2>
+          <button type="button" class="btn" id="reportPanelClose">Close</button>
+        </header>
+        <p class="muted">Print this, or choose “Save as PDF” in the print window. Your notes and tags are left out.</p>
+        <div class="report-options">
+          <label for="reportIntro" class="form-label">Introduction for the client (optional)</label>
+          <textarea id="reportIntro" class="text-input" rows="4"></textarea>
+          <label for="reportTopics" class="form-label">Topics to list</label>
+          <select id="reportTopics" class="select-input">
+            <option value="10">Top 10</option>
+            <option value="25">Top 25</option>
+            <option value="0">All of them</option>
+          </select>
+          <p class="hint" id="reportSite">To add opportunities and recent changes, load the site's searches on My site first, with this project open.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="reportPrint">Print or save as PDF</button>
+          <button type="button" class="btn" id="reportCopy" title="Keeps headings and tables when pasted into Word or Google Docs">Copy</button>
+        </div>
+        <p class="hint" id="reportStatus" role="status"></p>
+        <article class="brief report" id="reportPage"></article>
+      </div>
+    </dialog>
+
+    <!-- API keys, in a drawer at the side -->
+    <dialog class="drawer" id="keyPanel" aria-labelledby="keyPanelTitle">
+      <div class="drawer-inner">
+        <header class="drawer-head">
+          <h2 id="keyPanelTitle">API keys</h2>
+          <button type="button" class="btn" id="keyPanelClose">Close</button>
+        </header>
+        <p class="muted">
+          Ideas, Trends and Questions work without a key. Volumes gives you 20 lookups a day without one, or 50 with a free
+          seodata.dev key. Bing volumes, Bing related ideas and your site's Bing searches need a Bing key. Google Search Console, where offered on My site, uses a sign-in instead.
+          Ranking difficulty on Plan needs a paid DataForSEO account.
+        </p>
+        <div>
+          <form class="key-card" id="keyForm" autocomplete="off">
+            <div class="key-card-head">
+              <h3>seodata.dev key</h3>
+              <span class="key-badge" id="seodataKeyBadge"></span>
+            </div>
+            <p class="muted small">
+              Lookups run straight from your browser to seodata.dev using your key. Entering a free key unlocks 50 lookups/day (500/month).
+            </p>
+            <label for="keyInput" class="form-label">Your key</label>
+            <div class="input-row">
+              <input id="keyInput" type="password" class="text-input mono" placeholder="sd_live_…" spellcheck="false" autocapitalize="off" />
+              <button type="button" class="btn" id="keyToggle" aria-label="Show key">Show</button>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="keyRemember" />
+              <span>Remember key on this device</span>
+            </label>
+            <p class="hint" id="keyHint"></p>
+            <div class="actions">
+              <button type="submit" class="btn primary">Save seodata.dev key</button>
+              <button type="button" class="btn ghost" id="keyClear">Remove</button>
+            </div>
+          </form>
+          <form class="key-card" id="signupForm" autocomplete="on">
+            <div class="key-card-head">
+              <h3>Need a free seodata.dev key?</h3>
+              </div>
+            <p class="muted small">Request a free key by email (50 lookups/day, 500/month) without leaving this page.</p>
+            <div id="signupStep1">
+              <label for="signupEmail" class="form-label">Email Address</label>
+              <div class="input-row">
+                <input id="signupEmail" type="email" class="text-input" placeholder="you@example.com" required />
+                <button type="submit" class="btn">Send code</button>
+              </div>
+            </div>
+            <div id="signupStep2" hidden>
+              <label for="signupCode" class="form-label">6-digit code from your email</label>
+              <div class="input-row">
+                <input id="signupCode" class="text-input mono" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
+                <button type="submit" class="btn primary">Get key</button>
+              </div>
+              <button type="button" class="link" id="signupBack">Use a different email</button>
+            </div>
+            <p class="hint" id="signupMsg" role="status"></p>
+          </form>
+          <form class="key-card" id="bingKeyForm" autocomplete="off">
+            <div class="key-card-head">
+              <h3>Bing Webmaster Tools key</h3>
+              <span class="key-badge" id="bingKeyBadge"></span>
+            </div>
+            <p class="muted small">
+              <strong>Required</strong> for Bing volumes, Bing related ideas and your site's Bing searches. In <a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a>, open <em>Settings &rarr; API access &rarr; API Key</em>.
+            </p>
+            <label for="bingKeyInput" class="form-label">Your key</label>
+            <div class="input-row">
+              <input id="bingKeyInput" type="password" class="text-input mono" placeholder="Paste your Bing API key…" spellcheck="false" autocapitalize="off" />
+              <button type="button" class="btn" id="bingKeyToggle" aria-label="Show key">Show</button>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="bingKeyRemember" />
+              <span>Remember key on this device</span>
+            </label>
+            <p class="hint" id="bingKeyHint"></p>
+            <div class="actions">
+              <button type="submit" class="btn primary">Save Bing key</button>
+              <button type="button" class="btn ghost" id="bingKeyClear">Remove</button>
+            </div>
+          </form>
+          <form class="key-card" id="dataForSeoForm" autocomplete="off">
+            <div class="key-card-head">
+              <h3>DataForSEO login</h3>
+              <span class="key-badge" id="dataForSeoBadge"></span>
+            </div>
+            <p class="muted small">
+              Only for ranking difficulty on Plan. DataForSEO charges your account about $0.13 for 1,000 keywords, and its minimum payment is $50.
+              Use the API login and API password from the <em>API Access</em> page of your <a href="https://app.dataforseo.com" target="_blank" rel="noopener">DataForSEO account</a>.
+            </p>
+            <label for="dataForSeoName" class="form-label">API login</label>
+            <input id="dataForSeoName" type="text" class="text-input mono" spellcheck="false" autocapitalize="off" required />
+            <label for="dataForSeoInput" class="form-label">API password</label>
+            <div class="input-row">
+              <input id="dataForSeoInput" type="password" class="text-input mono" spellcheck="false" autocapitalize="off" required />
+              <button type="button" class="btn" id="dataForSeoToggle" aria-label="Show key">Show</button>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="dataForSeoRemember" />
+              <span>Remember login on this device</span>
+            </label>
+            <p class="hint" id="dataForSeoHint"></p>
+            <div class="actions">
+              <button type="submit" class="btn primary">Save DataForSEO login</button>
+              <button type="button" class="btn ghost" id="dataForSeoClear">Remove</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </dialog>
   </div>
 
   <!-- About Keyword Research Modal Dialogue -->
@@ -660,7 +802,7 @@
 
       <p>
         A browser-based keyword research studio built on open and bring-your-own-key data sources. Look up search volumes, collect long-tail ideas,
-        check whether interest in a topic is growing and find the questions people actually ask. Enter your own API keys in the left panel
+        check whether interest in a topic is growing and find the questions people actually ask. Add your own API keys under API keys at the top of the page
         so lookups count against your own allowance.
       </p>
 
@@ -671,94 +813,40 @@
             <tr><th>Mode</th><th>What you get</th><th>Data source</th><th>API Key Requirement</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Volumes</strong></td>
-              <td>Monthly search volume, cost per click, ad competition and related keywords for 50+ countries</td>
-              <td>seodata.dev</td>
-              <td>Free key recommended (50/day &amp; 500/month; 20/day without key)</td>
-            </tr>
-            <tr>
-              <td><strong>Volumes (Bing)</strong></td>
-              <td>Weekly Bing impressions, broad impressions and a four-week trend</td>
-              <td>Bing Webmaster Tools</td>
-              <td>Bing API key required</td>
-            </tr>
-            <tr>
-              <td><strong>Ideas</strong></td>
-              <td>Long-tail ideas merged from autocomplete, synonym swaps and related searches</td>
-              <td>Google, YouTube and DuckDuckGo autocomplete, Datamuse, Bing</td>
-              <td>Bing API key required for Bing related</td>
-            </tr>
-            <tr>
-              <td><strong>Trends</strong></td>
-              <td>Three years of monthly interest with growth, peak month and seasonality</td>
-              <td>Wikimedia Pageviews API</td>
-              <td>None</td>
-            </tr>
-            <tr>
-              <td><strong>Questions</strong></td>
-              <td>Real questions and discussions people post about a topic</td>
-              <td>Stack Exchange, Hacker News</td>
-              <td>None</td>
-            </tr>
-            <tr>
-              <td><strong>My site</strong></td>
-              <td>The Bing searches your own site appears for, with clicks, CTR and position</td>
-              <td>Bing Webmaster Tools</td>
-              <td>Bing API key required</td>
-            </tr>
+            {{mode-rows}}
           </tbody>
         </table>
       </div>
 
       <h3>How to use it</h3>
       <ol>
-        <li>Enter your <strong>seodata.dev</strong> and <strong>Bing Webmaster Tools</strong> API keys in the left-hand configuration panel (or request a free seodata.dev key by email inline).</li>
-        <li>Start in <strong>Ideas</strong> with a seed keyword to collect long-tail variations from Google, YouTube, DuckDuckGo, Datamuse and Bing.</li>
-        <li>Tick the promising ideas and press <strong>Get volumes</strong> to look them up.</li>
+        <li>Start a <strong>Project</strong> for each client or site, or keep using the first one.</li>
+        <li>Enter your <strong>seodata.dev</strong> and <strong>Bing Webmaster Tools</strong> API keys under <strong>API keys</strong> (or request a free seodata.dev key by email there). Ideas, Trends and Questions work without one.</li>
+        <li>Press <strong>Import a list</strong> if you already have keywords, or use <strong>Ideas</strong> to collect long-tail variations from Google, YouTube, DuckDuckGo, Datamuse and Bing.</li>
+        <li>Tick the promising ideas and press <strong>Get volumes</strong> to look them up, or <strong>Add to project</strong> to save them without using a lookup.</li>
         <li>Check <strong>Trends</strong> to see whether the topic is growing and when it peaks across the year.</li>
-        <li>Use <strong>Questions</strong> to plan FAQ sections and supporting content from real community discussions.</li>
+        <li>Use <strong>Questions</strong> to plan FAQ sections and supporting content from what people search for and discuss.</li>
+        <li>Open <strong>Plan</strong> to see which topics to work on first, and create a content brief for each.</li>
         <li>Export any table to CSV.</li>
       </ol>
 
       <h3>Questions</h3>
-      <details>
-        <summary>Which API keys do I need to enter?</summary>
-        <p>The studio supports two API keys in the left-hand configuration panel: a seodata.dev API key (free by email verification inside the studio, unlocking 50 volume lookups a day and 500 a month instead of the 20/day anonymous allowance) and a Bing Webmaster Tools API key (required for Bing weekly impression volumes, Bing related keyword ideas and My Site search query statistics).</p>
-      </details>
-      <details>
-        <summary>Is it free?</summary>
-        <p>Yes. Every data source has a free tier. Without a seodata.dev key you get 20 volume lookups a day; a free key raises that to 50 a day and 500 a month. Ideas, Trends and Questions use no volume lookups at all.</p>
-      </details>
-      <details>
-        <summary>Where do my API keys go?</summary>
-        <p>Keys stay in your browser. Your seodata.dev key is sent straight from your browser to seodata.dev. Bing does not allow direct browser requests, so your Bing key passes through a small proxy on this site that forwards it to Bing and never stores or logs it. Keys are kept for the current tab unless you tick “Remember key on this device”.</p>
-      </details>
-      <details>
-        <summary>Why does Bing show smaller numbers?</summary>
-        <p>Bing reports impressions on Bing only, which has a much smaller share of searches than Google. Use it for relative comparisons and trends rather than absolute demand.</p>
-      </details>
-      <details>
-        <summary>Are Wikipedia pageviews search volume?</summary>
-        <p>No. They measure interest in a topic, which makes them good for spotting growth, decline and seasonality. The country you choose picks the Wikipedia language.</p>
-      </details>
-      <details>
-        <summary>How are synonym swaps chosen?</summary>
-        <p>Datamuse suggests synonyms for each word and the tool only keeps a swap when Google autocomplete shows that people actually search for it. Some results still drift in meaning, so review them before you use them.</p>
-      </details>
+      {{faq-items}}
 
       <p class="kr-about-credit">
         Data from <a href="https://seodata.dev" target="_blank" rel="noopener">seodata.dev</a>,
         <a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a>,
+        <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>,
         <a href="https://www.datamuse.com/api/" target="_blank" rel="noopener">Datamuse</a>,
         <a href="https://wikimedia.org/api/rest_v1/" target="_blank" rel="noopener">Wikimedia</a>,
+        <a href="https://dataforseo.com" target="_blank" rel="noopener">DataForSEO</a>,
         <a href="https://stackexchange.com" target="_blank" rel="noopener">Stack Exchange</a> (CC BY-SA) and
         <a href="https://hn.algolia.com/api" target="_blank" rel="noopener">Hacker News</a>.
       </p>
     </div>
   </dialog>
 
-  <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="/src/app.ts"></script>
 </body>
 </html>
 

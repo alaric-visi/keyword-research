@@ -1,0 +1,151 @@
+/* The results table: rows, headings and columns. What goes in the cells is in cells.css. */
+
+#keyword-research-studio {
+  .table-wrap {
+    position: relative; /* Holds the hidden headings in, which would otherwise widen the page. */
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    overflow-x: auto;
+  }
+
+  table.results {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .results {
+    th,
+    td {
+      padding: 11px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    th {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      user-select: none;
+
+      &[aria-sort] {
+        cursor: pointer;
+
+        &:hover {
+          color: var(--text-primary);
+        }
+      }
+
+      &.sorted {
+        color: var(--text-primary);
+
+        &[aria-sort="ascending"]::after {
+          content: " ↑";
+        }
+
+        &[aria-sort="descending"]::after {
+          content: " ↓";
+        }
+      }
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    tr.is-seed .kw {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    tr.is-chosen {
+      background: var(--accent-wash);
+
+      .tag {
+        background: var(--bg-surface);
+      }
+    }
+  }
+
+  .col-kw {
+    min-width: 180px;
+
+    .kw {
+      overflow-wrap: anywhere;
+    }
+
+    button.kw {
+      min-height: 24px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+
+      &:hover,
+      &[aria-pressed="true"] {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+    }
+  }
+
+  .col-comp {
+    min-width: 130px;
+  }
+
+  .col-src {
+    min-width: 130px;
+    max-width: 220px;
+  }
+
+  .col-date {
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .col-act {
+    text-align: right !important;
+    white-space: nowrap;
+    width: 1%;
+
+    .btn {
+      min-height: 32px;
+    }
+  }
+
+  .col-check {
+    width: 1%;
+    padding-right: 0 !important;
+
+    input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--solid);
+      vertical-align: middle;
+    }
+  }
+
+  /* Easier to tap. */
+  @media (max-width: 760px) {
+    .col-check input {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}

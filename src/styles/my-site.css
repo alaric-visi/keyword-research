@@ -1,0 +1,102 @@
+/* My site: choosing a search engine, connecting to Google, and its reports. */
+
+#keyword-research-studio {
+  .site-options {
+    display: grid;
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .google-form {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .google-page {
+    grid-column: 1 / -1;
+  }
+
+  .google-offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 32px;
+
+    p {
+      max-width: 62ch;
+      margin: 0;
+      color: var(--text-secondary);
+    }
+  }
+
+  a.btn-primary-action {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  #siteNote:empty,
+  #planPositions:empty {
+    display: none;
+  }
+
+  #siteMore {
+    margin: 20px 0 0;
+  }
+
+  .competing-pages {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: 5ch minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 10px;
+    }
+  }
+
+  .competing-page {
+    overflow-wrap: anywhere;
+  }
+
+  #sitePagesFilter,
+  #competingFilter {
+    width: 220px;
+  }
+
+  #competingBrandFilter {
+    width: auto;
+  }
+
+  #competingBrand {
+    width: 130px;
+  }
+
+  @media (max-width: 760px) {
+    .google-form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #sitePagesFilter,
+    #competingFilter,
+    #competingBrandFilter {
+      width: 100%;
+    }
+
+    .competing-pages {
+      min-width: 260px;
+
+      li {
+        grid-template-columns: 5ch minmax(0, 1fr);
+      }
+
+      .small {
+        grid-column: 2;
+      }
+    }
+  }
+}

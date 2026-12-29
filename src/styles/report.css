@@ -1,0 +1,118 @@
+/* The client report: shown as white paper, and printed the same way. */
+
+#keyword-research-studio {
+  .report-options {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+
+    .select-input {
+      width: auto;
+      justify-self: start;
+    }
+  }
+
+  .report {
+    margin-top: 22px;
+    padding: 32px 36px;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    box-shadow: var(--shadow-float);
+    color: #1f1f1e;
+
+    th,
+    td {
+      min-width: 0;
+      padding: 7px 12px 7px 0;
+      border-color: #d8d8d3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th {
+      color: #5a5a56;
+      font-size: 13px;
+      font-weight: 600;
+      vertical-align: bottom;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .report {
+      padding: 22px 18px;
+
+      th,
+      td {
+        min-width: 70px;
+      }
+
+      th:first-child,
+      td:first-child {
+        min-width: 0;
+      }
+    }
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  /* Only the report is printed when it's open. */
+  html:has(#reportPanel[open]) {
+    background: #fff;
+  }
+
+  #keyword-research-studio:has(#reportPanel[open]) {
+    display: block;
+    min-height: 0;
+
+    > :not(#reportPanel),
+    #reportPanel .drawer-inner > :not(.report) {
+      display: none;
+    }
+
+    #reportPanel {
+      position: static;
+      width: auto;
+      height: auto;
+      border: 0;
+      background: none;
+      overflow: visible;
+      animation: none;
+    }
+
+    #reportPanel::backdrop {
+      display: none;
+    }
+
+    .report {
+      box-shadow: none;
+    }
+
+    .drawer-inner,
+    .report {
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .brief-table {
+      overflow: visible;
+    }
+
+    h4 {
+      break-after: avoid;
+    }
+
+    tr,
+    li {
+      break-inside: avoid;
+    }
+
+    /* Keeps the sentence that introduces a table with it. */
+    p:has(+ .brief-table) {
+      break-after: avoid;
+    }
+  }
+}

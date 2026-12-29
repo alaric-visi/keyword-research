@@ -1,0 +1,212 @@
+/* The bar across the top. */
+
+#keyword-research-studio {
+  .app-header {
+    display: flex;
+    align-items: center;
+    gap: 8px 16px;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 22px var(--gutter);
+  }
+
+  .back-link {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--border-subtle);
+    }
+  }
+
+  .app-title {
+    display: flex;
+    font-size: 23px;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+
+    .mark {
+      width: 11px;
+      height: 11px;
+      margin: 5px 0 0 3px;
+    }
+  }
+
+  .tabs {
+    display: flex;
+    margin: 0 auto;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-panel);
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-secondary);
+      font: 450 15px/1 var(--font-display);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition);
+
+      &:hover {
+        color: var(--text-primary);
+      }
+
+      &.on {
+        background: var(--bg-surface);
+        box-shadow: var(--shadow-card);
+        color: var(--text-primary);
+
+        &::before {
+          content: "";
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--accent);
+        }
+      }
+    }
+  }
+
+  .header-right {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+
+    /* Only a long project name gives way. */
+    .btn:not(.project-pill) {
+      flex: none;
+    }
+  }
+
+  #keyPill {
+    .dot {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border: 1px solid var(--text-secondary);
+      border-radius: 50%;
+    }
+
+    .key-state {
+      color: var(--text-secondary);
+    }
+
+    &.has-key .dot {
+      border-color: var(--ok);
+      background: var(--ok);
+    }
+
+    &.needs-key .dot {
+      border-color: var(--warn);
+      background: var(--warn);
+    }
+  }
+
+  @media (max-width: 1300px) {
+    .app-header {
+      flex-wrap: wrap;
+    }
+
+    .header-right {
+      margin-left: auto;
+    }
+
+    .tabs {
+      order: 1;
+      max-width: 100%;
+      margin: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .key-state,
+    .project-label {
+      display: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .app-header {
+      column-gap: 8px;
+
+      .btn {
+        padding: 0 12px;
+      }
+    }
+
+    .tabs {
+      width: 100%;
+      justify-content: space-between;
+
+      button {
+        min-height: 44px;
+        padding: 0 9px;
+        font-size: 14px;
+
+        &.on {
+          padding: 0 12px;
+
+          &::before {
+            content: none;
+          }
+        }
+      }
+    }
+  }
+
+  /* The project's name matters more than the app's where there isn't room for both. */
+  @media (max-width: 640px) {
+    .app-title {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    .header-right {
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .project-pill {
+      margin-right: auto;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .tabs button {
+      padding: 0 3px;
+      font-size: 13px;
+    }
+  }
+}
+
+.busy #keyword-research-studio .app-title .mark {
+  animation: mark-turn 1.6s linear infinite;
+}
+
+@keyframes mark-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

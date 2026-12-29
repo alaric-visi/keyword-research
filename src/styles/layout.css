@@ -1,0 +1,218 @@
+/* The page around the results: search area, status line and footer. */
+
+#keyword-research-studio {
+  --gutter: clamp(16px, 4vw, 56px);
+
+  .skip-link {
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    left: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--solid);
+    color: var(--solid-text);
+
+    &:not(:focus) {
+      transform: translateY(-200%);
+    }
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--gutter) 72px;
+  }
+
+  .search {
+    padding-top: 20px;
+  }
+
+  .search-about {
+    margin: 0 0 14px;
+    font-size: 16px;
+    color: var(--text-secondary);
+  }
+
+  .options {
+    margin-top: 14px;
+
+    summary {
+      display: none;
+    }
+  }
+
+  .options-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px 24px;
+  }
+
+  /* Lays its options out in the row it is in. */
+  .option-group {
+    display: contents;
+
+    /* In line with the menus beside them. */
+    .check {
+      min-height: 38px;
+    }
+  }
+
+  .option {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+
+    .hint {
+      max-width: 44ch;
+      margin: 0;
+    }
+  }
+
+  .option-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+  }
+
+  .option-end {
+    margin-left: auto;
+  }
+
+  .site-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 14px;
+    margin-top: 4px;
+
+    /* As tall as the search box on the other tabs. */
+    .select-input,
+    .text-input,
+    .btn {
+      min-height: 48px;
+    }
+
+    .btn {
+      padding: 0 24px;
+    }
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 26px;
+    margin: 16px 0 18px;
+    scroll-margin-top: 12px;
+  }
+
+  .results-area:focus {
+    outline: none;
+  }
+
+  .app-footer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 300px;
+    margin: 0 clamp(8px, 1.5vw, 20px) clamp(8px, 1.5vw, 20px);
+    padding: 40px clamp(16px, 3vw, 40px);
+    border-radius: var(--radius-lg);
+    background: var(--solid);
+    color: #b9b9b3;
+    font-size: 14px;
+    overflow: hidden;
+
+    p {
+      position: relative;
+      z-index: 1;
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .footer-title {
+      margin-bottom: auto;
+      color: #fff;
+      font: 450 34px/1 var(--font-display);
+      letter-spacing: -0.035em;
+    }
+
+    a {
+      color: #fff;
+      text-decoration-color: #7d7d77;
+
+      &:hover {
+        color: #fff;
+        text-decoration-color: currentColor;
+      }
+    }
+
+    :focus-visible {
+      outline-color: #fff;
+    }
+
+    .mark {
+      position: absolute;
+      top: 36px;
+      right: 24px;
+      width: 440px;
+      height: 440px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .options summary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--text-secondary);
+      cursor: pointer;
+
+      &::after {
+        content: "+";
+        margin-left: 8px;
+      }
+    }
+
+    .options[open] summary::after {
+      content: "−";
+    }
+
+    .options {
+      margin-top: 0;
+    }
+
+    .option,
+    .site-form {
+      width: 100%;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .status-row {
+      margin: 10px 0;
+    }
+
+    .app-footer {
+      min-height: 400px;
+      padding-top: 28px;
+
+      /* Clear of the words, which run the full width here. */
+      .footer-title {
+        max-width: 5em;
+      }
+
+      .mark {
+        top: 28px;
+        right: -50px;
+        width: 190px;
+        height: 190px;
+      }
+    }
+  }
+}

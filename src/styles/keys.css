@@ -1,0 +1,84 @@
+/* The drawer for API keys. */
+
+#keyword-research-studio {
+  .drawer {
+    width: min(460px, 100vw);
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: var(--bg-base);
+    box-shadow: var(--shadow-float);
+    color: var(--text-primary);
+    overflow-y: auto;
+
+    &[open] {
+      animation: drawer-in 0.2s ease-out;
+    }
+
+    &::backdrop {
+      background: rgba(31, 31, 30, 0.45);
+    }
+  }
+
+  .drawer-inner {
+    min-height: 100%;
+    padding: 20px;
+  }
+
+  .drawer-head {
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h2 {
+      font-size: 30px;
+      font-weight: 450;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  .key-card {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 20px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+
+    > p {
+      margin: 0;
+    }
+
+    h3 {
+      font-size: 19px;
+    }
+  }
+
+  .key-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .key-badge {
+    color: var(--text-secondary);
+    font-size: 13px;
+
+    &.ok {
+      color: var(--ok);
+    }
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}

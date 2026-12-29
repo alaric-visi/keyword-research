@@ -1,0 +1,148 @@
+/* Shared design values, page basics and small helpers. */
+
+html {
+  background: #f4f4f2;
+}
+
+body {
+  margin: 0;
+}
+
+#keyword-research-studio,
+.kr-about {
+  /* Warm grey page, white cards, near-black ink. */
+  --bg-base: #f4f4f2;
+  --bg-panel: #ebebe8;
+  --bg-surface: #ffffff;
+  --bg-hover: #f7f7f5;
+
+  --border-subtle: #e3e3df;
+  --border-medium: #cfcfca;
+  /* Edges of fields need 3:1 against white to be seen. */
+  --border-control: #8c8c86;
+
+  --text-primary: #1f1f1e;
+  --text-secondary: #5a5a56;
+
+  --solid: #1f1f1e;
+  --solid-hover: #3a3a37;
+  --solid-text: #ffffff;
+
+  /* Orange is for marks and lines only: it's too light to read as small text. Brass is for words. */
+  --accent: #ec5f1f;
+  --accent-wash: #fdeee6;
+  --accent-text: #75591d;
+
+  --warn: #8a5200;
+  --warn-bg: #fdf3df;
+  --warn-border: #e6c88d;
+
+  --low: #1c7044;
+  --med: #8a5200;
+  --high: #b0322b;
+  --ok: #1c7044;
+
+  /* Up to three lines on one chart. Checked for colour blindness and contrast on white. */
+  --series-1: #ec5f1f;
+  --series-2: #2a6fb0;
+  --series-3: #8a2f6b;
+
+  --font-display: 'Host Grotesk Variable', 'Host Grotesk', 'Inter Variable', sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(31, 31, 30, 0.04);
+  --shadow-float: 0 1px 2px rgba(31, 31, 30, 0.05), 0 12px 32px rgba(31, 31, 30, 0.08);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#keyword-research-studio {
+  color-scheme: light;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  a {
+    color: var(--accent-text);
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 450;
+    letter-spacing: -0.015em;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .muted {
+    color: var(--text-secondary);
+  }
+
+  .small {
+    font-size: 13px;
+  }
+
+  .mark {
+    fill: var(--accent);
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .pad {
+    padding: 28px 12px !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

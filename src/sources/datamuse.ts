@@ -3,6 +3,9 @@
 // swaps: "headless cms" -> "headless content management system".
 // It works on English words only.
 
+import { isText, records, texts } from "../core/guards";
+import { request } from "../core/http";
+
 const BASE = "https://api.datamuse.com/words";
 
 const STOPWORDS = new Set([
@@ -12,14 +15,13 @@ const STOPWORDS = new Set([
 
 interface DatamuseWord {
   word: string;
-  score?: number;
-  tags?: string[];
+  tags: string[];
 }
 
-async function words(params: Record<string, string>): Promise<DatamuseWord[]> {
-  const res = await fetch(`${BASE}?${new URLSearchParams(params)}`);
+async function words(params: Record<string, string>, signal?: AbortSignal): Promise<DatamuseWord[]> {
+  const res = await request(`${BASE}?${new URLSearchParams(params)}`, { service: "Datamuse", retries: 1, signal });
   if (!res.ok) throw new Error(`Datamuse returned HTTP ${res.status}`);
-  return (await res.json()) as DatamuseWord[];
+  return records(res.json).flatMap((w) => (isText(w.word) ? [{ word: w.word, tags: texts(w.tags) }] : []));
 }
 
 export interface Variant {
@@ -34,7 +36,7 @@ export interface Variant {
  * come first; strict synonyms (rel_syn) fill in. Datamuse has no idea which
  * sense is meant, so callers should check variants against real searches.
  */
-export async function synonymVariants(phrase: string, perWord = 5): Promise<Variant[]> {
+export async function synonymVariants(phrase: string, perWord = 5, signal?: AbortSignal): Promise<Variant[]> {
   const tokens = phrase.toLowerCase().split(/\s+/).filter(Boolean);
   const targets = [...new Set(tokens.filter((t) => t.length > 2 && !STOPWORDS.has(t) && /^[a-z-]+$/.test(t)))].slice(0, 4);
 
@@ -45,11 +47,11 @@ export async function synonymVariants(phrase: string, perWord = 5): Promise<Vari
     targets.map(async (word) => {
       const context = tokens.filter((t) => t !== word && !STOPWORDS.has(t)).slice(0, 5).join(" ");
       const [ml, syn] = await Promise.all([
-        words(context ? { ml: word, topics: context, max: "20" } : { ml: word, max: "20" }),
-        words({ rel_syn: word, max: "10" }),
+        words(context ? { ml: word, topics: context, max: "20" } : { ml: word, max: "20" }, signal),
+        words({ rel_syn: word, max: "10" }, signal),
       ]);
       const candidates = [
-        ...ml.filter((w) => w.tags?.includes("syn")).map((w) => w.word),
+        ...ml.filter((w) => w.tags.includes("syn")).map((w) => w.word),
         ...syn.map((w) => w.word),
       ];
       let added = 0;

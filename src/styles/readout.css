@@ -1,0 +1,31 @@
+/* The line, dot and tooltip that follow the pointer along a chart: see readout.ts. */
+
+#keyword-research-studio {
+  .guide {
+    stroke: var(--text-primary);
+    opacity: 0.6;
+  }
+
+  .dot {
+    fill: var(--accent);
+    stroke: var(--bg-surface);
+    stroke-width: 2;
+  }
+
+  .hit {
+    fill: transparent;
+    cursor: crosshair;
+  }
+
+  .chart-tip {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 12px));
+    pointer-events: none;
+    white-space: nowrap;
+    background: var(--solid);
+    color: var(--solid-text);
+    font-size: 13px;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+  }
+}

@@ -1,0 +1,268 @@
+/* The chosen keyword, with its figures and chart in cards. */
+
+#keyword-research-studio {
+  .headline {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 32px;
+    scroll-margin-top: 16px;
+
+    .chips {
+      margin: 0;
+    }
+  }
+
+  .headline-main {
+    display: grid;
+    gap: 26px;
+
+    h2 {
+      width: fit-content;
+      max-width: 100%;
+      padding-bottom: 10px;
+      font-size: clamp(40px, 5.4vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.035em;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+
+      &.long {
+        font-size: clamp(32px, 4vw, 52px);
+        letter-spacing: -0.03em;
+      }
+    }
+  }
+
+  /* A thin line with one orange stretch, under the words that matter most. */
+  .headline-main h2,
+  .empty h2 em {
+    background:
+      linear-gradient(var(--accent), var(--accent)) 82% 100% / 22% 3px no-repeat,
+      linear-gradient(var(--border-medium), var(--border-medium)) 0 100% / 100% 2px no-repeat;
+  }
+
+  .headline-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 0;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      padding: 16px 18px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    dt {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    dd {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 21px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+    }
+
+    > :only-child {
+      justify-self: start;
+      min-width: min(300px, 100%);
+    }
+
+    > :first-child dd {
+      font-size: clamp(34px, 3.4vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+  }
+
+  .strip {
+    margin: 0;
+    min-width: 0;
+    padding: 20px 24px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Beside a chart, the figures stack in a column of their own. */
+  @media (min-width: 1000px) {
+    .headline:has(> .strip) {
+      grid-template-columns: 300px minmax(0, 1fr);
+
+      > .chips,
+      .headline-main h2 {
+        grid-column: 1 / -1;
+      }
+
+      .headline-main {
+        display: contents;
+
+        h2 {
+          margin-bottom: 12px;
+        }
+      }
+
+      .headline-figures {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        > :first-child,
+        > :last-child:nth-child(even) {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+  }
+
+  .strip-caption {
+    margin-bottom: 14px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .strip-plot {
+    position: relative;
+    min-height: 220px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      touch-action: pan-y;
+    }
+
+    text {
+      fill: var(--text-secondary);
+      font-size: 13px;
+    }
+  }
+
+  .grid {
+    stroke: var(--border-subtle);
+  }
+
+  /* See-through, so the grid shows behind it. */
+  .strip-area {
+    fill: var(--accent);
+    fill-opacity: 0.1;
+  }
+
+  .strip-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .strip-axis {
+    stroke: var(--border-control);
+  }
+
+  .strip-dot {
+    fill: var(--bg-surface);
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  .strip-message {
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    margin: 0;
+    padding: 0 16px;
+    color: var(--text-secondary);
+    text-align: center;
+
+    &.loading {
+      animation: strip-wait 1.4s ease-in-out infinite alternate;
+    }
+  }
+
+  .strip-table {
+    margin-top: 6px;
+    font-size: 13px;
+
+    summary {
+      width: fit-content;
+      padding: 4px 0;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 5px 24px 5px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      font-weight: 400;
+
+      &:last-child {
+        padding-right: 0;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    th {
+      color: var(--text-secondary);
+
+      &::first-letter {
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  .strip-table-scroll {
+    width: fit-content;
+    max-height: 260px;
+    padding: 4px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-base);
+    overflow-y: auto;
+  }
+
+  @media (max-width: 760px) {
+    .headline-main {
+      gap: 18px;
+    }
+
+    .headline-figures {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      > :first-child,
+      > :last-child:nth-child(even) {
+        grid-column: 1 / -1;
+      }
+
+      > div {
+        padding: 14px 16px;
+      }
+    }
+
+    .strip {
+      padding: 16px;
+    }
+  }
+}
+
+@keyframes strip-wait {
+  to {
+    opacity: 0.45;
+  }
+}

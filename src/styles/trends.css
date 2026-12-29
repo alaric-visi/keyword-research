@@ -1,0 +1,90 @@
+/* Trends tab: which months of the year are busy. */
+
+#keyword-research-studio {
+  .season {
+    padding: 20px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    background: var(--bg-surface);
+  }
+
+  .season-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+
+    h3 {
+      font-size: 20px;
+    }
+
+    p {
+      flex: 1 1 280px;
+      margin: 0;
+      color: var(--text-secondary);
+    }
+  }
+
+  .season-bars {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    text-align: center;
+
+    li {
+      position: relative;
+      color: var(--text-secondary);
+    }
+
+    .extreme {
+      color: var(--text-primary);
+    }
+  }
+
+  .season-plot {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: 170px;
+    padding: 0 3px;
+    border-bottom: 1px solid var(--border-medium);
+  }
+
+  .season-change {
+    height: 22px;
+    white-space: nowrap;
+  }
+
+  .season-fill {
+    width: 100%;
+    max-width: 44px;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .season-month {
+    display: block;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 760px) {
+    .season {
+      padding: 16px;
+    }
+
+    /* Not enough width for twelve labels, so only the busiest and quietest keep theirs. */
+    .season-bars li:not(.extreme) .season-change {
+      visibility: hidden;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .season-month span {
+      display: none;
+    }
+  }
+}

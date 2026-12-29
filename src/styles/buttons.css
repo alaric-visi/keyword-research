@@ -1,0 +1,155 @@
+/* Buttons, groups of buttons and chips. */
+
+#keyword-research-studio {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    font: 450 14px var(--font-display);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: var(--transition);
+
+    &:hover:not(:disabled) {
+      background: var(--border-medium);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &.primary {
+      background: var(--solid);
+      color: var(--solid-text);
+
+      &:hover:not(:disabled) {
+        background: var(--solid-hover);
+      }
+    }
+
+    &.ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+  }
+
+  .btn-xs {
+    min-height: 34px;
+    padding: 0 14px;
+  }
+
+  /* The one solid button on each screen. */
+  .btn-primary-action {
+    min-height: 48px;
+    padding: 0 28px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--solid);
+    color: var(--solid-text);
+    font: 450 16px var(--font-display);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: var(--transition);
+
+    &:hover:not(:disabled) {
+      background: var(--solid-hover);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-panel);
+
+    button {
+      min-height: 30px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-secondary);
+      font: 450 14px var(--font-display);
+      white-space: nowrap;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        color: var(--text-primary);
+      }
+
+      &.on {
+        background: var(--solid);
+        color: var(--solid-text);
+
+        &:hover {
+          color: var(--solid-text);
+        }
+      }
+    }
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    max-width: 100%;
+    min-height: 34px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+    font: 450 14px var(--font-display);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--text-primary);
+    }
+
+    &.on {
+      background: var(--solid);
+      color: var(--solid-text);
+    }
+  }
+
+  .options-fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .btn,
+    .chip,
+    .seg button {
+      min-height: 44px;
+    }
+  }
+}

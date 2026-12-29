@@ -1,0 +1,56 @@
+/* The content brief drawer. */
+
+#keyword-research-studio {
+  .drawer-wide {
+    width: min(760px, 100vw);
+
+    .actions {
+      margin-top: 14px;
+    }
+  }
+
+  .brief {
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+
+    h3 {
+      font-size: 36px;
+      font-weight: 450;
+      letter-spacing: -0.03em;
+    }
+
+    h4 {
+      margin: 26px 0 8px;
+      font-size: 19px;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    ul {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    /* Scrolls sideways on phones rather than breaking words. */
+    th,
+    td {
+      min-width: 84px;
+      overflow-wrap: break-word;
+      padding: 7px 14px 7px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+  }
+
+  .brief-table {
+    overflow-x: auto;
+  }
+}

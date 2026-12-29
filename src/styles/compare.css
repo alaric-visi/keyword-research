@@ -1,0 +1,125 @@
+/* Trends tab: several topics on one chart. */
+
+#keyword-research-studio {
+  .line-1 {
+    --line: var(--series-1);
+  }
+
+  .line-2 {
+    --line: var(--series-2);
+  }
+
+  .line-3 {
+    --line: var(--series-3);
+  }
+
+  .compare {
+    margin: 0 0 20px;
+    padding: 18px 20px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+  }
+
+  .compare-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .line-key {
+    display: inline-block;
+    width: 16px;
+    height: 3px;
+    margin-right: 8px;
+    border-radius: 2px;
+    background: var(--line);
+    vertical-align: middle;
+  }
+
+  .compare-plot {
+    position: relative;
+    min-height: 342px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      touch-action: pan-y;
+    }
+
+    text {
+      fill: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .line-name {
+      fill: var(--text-primary);
+    }
+
+    .line {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .dot {
+      fill: var(--line);
+      stroke: var(--bg-surface);
+    }
+
+    .chart-tip {
+      display: grid;
+      gap: 2px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-float);
+      color: var(--text-primary);
+    }
+  }
+
+  .tip-line {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 4px;
+
+    > :last-child {
+      padding-left: 12px;
+      text-align: right;
+    }
+  }
+
+  .compare .strip-table-scroll {
+    max-width: 100%;
+    background: var(--bg-base);
+    overflow-x: auto;
+  }
+
+  #compareTopics .select-input {
+    min-width: 160px;
+  }
+
+  @media (max-width: 760px) {
+    .compare {
+      padding: 14px;
+    }
+  }
+}
